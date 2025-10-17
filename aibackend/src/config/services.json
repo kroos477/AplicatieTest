@@ -1,0 +1,135 @@
+{
+  "openai": {
+    "apiKey": "${OPENAI_API_KEY}",
+    "model": "gpt-4",
+    "maxTokens": 4000
+  },
+  "ins": {
+    "baseUrl": "https://insse.ro/cms/ro",
+    "apiKey": "${INS_API_KEY}",
+    "endpoints": {
+      "constructionPrices": "/constructii/preturi-constructii"
+    }
+  },
+  "vindemIeftin": {
+    "baseUrl": "https://api.vindem-ieftin.ro",
+    "apiKey": "${VINDEM_IEFTIN_API_KEY}",
+    "partnerId": "${VINDEM_IEFTIN_PARTNER_ID}"
+  },
+  "eguv": {
+    "baseUrl": "https://api.e-guvernare.ro",
+    "apiKey": "${EGOV_API_KEY}",
+    "institutionId": "${EGOV_INSTITUTION_ID}"
+  },
+  "ancpi": {
+    "baseUrl": "https://geoportal.ancpi.ro",
+    "apiKey": "${ANCPI_API_KEY}"
+  },
+  "suppliers": {
+    "dedeman": {
+      "baseUrl": "https://www.dedeman.ro",
+      "apiKey": "${DEDEMAN_API_KEY}",
+      "selectors": {
+        "prices": ".price-value",
+        "availability": ".availability-status",
+        "delivery": ".delivery-info",
+        "specifications": ".product-specs"
+      }
+    },
+    "hornbach": {
+      "baseUrl": "https://www.hornbach.ro",
+      "apiKey": "${HORNBACH_API_KEY}",
+      "selectors": {
+        "prices": ".price",
+        "availability": ".stock-info",
+        "delivery": ".delivery-time",
+        "specifications": ".specs-list"
+      }
+    },
+    "leroy-merlin": {
+      "baseUrl": "https://www.leroymerlin.ro",
+      "apiKey": "${LEROY_MERLIN_API_KEY}",
+      "selectors": {
+        "prices": ".product-price",
+        "availability": ".stock-status",
+        "delivery": ".delivery-options",
+        "specifications": ".product-attributes"
+      }
+    },
+    "brico-depot": {
+      "baseUrl": "https://www.bricodepot.ro",
+      "apiKey": "${BRICO_DEPOT_API_KEY}",
+      "selectors": {
+        "prices": ".price-tag",
+        "availability": ".availability",
+        "delivery": ".shipping-info",
+        "specifications": ".specs"
+      }
+    }
+  },
+  "scrapers": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "timeout": 30000,
+    "retries": 3,
+    "rateLimit": {
+      "requests": 10,
+      "perMinutes": 1
+    }
+  },
+  "email": {
+    "service": "gmail",
+    "from": "noreply@buildsmart.ro",
+    "templates": {
+      "path": "./templates/email"
+    }
+  },
+  "expo": {
+    "accessToken": "${EXPO_ACCESS_TOKEN}"
+  },
+  "twilio": {
+    "accountSid": "${TWILIO_ACCOUNT_SID}",
+    "authToken": "${TWILIO_AUTH_TOKEN}",
+    "phoneNumber": "${TWILIO_PHONE_NUMBER}"
+  },
+  "sms": {
+    "provider": "twilio",
+    "from": "+40123456789"
+  },
+  "twilio": {
+    "accountSid": "${TWILIO_ACCOUNT_SID}",
+    "authToken": "${TWILIO_AUTH_TOKEN}",
+    "phoneNumber": "${TWILIO_PHONE_NUMBER}"
+  },
+  "expo": {
+    "accessToken": "${EXPO_ACCESS_TOKEN}"
+  },
+  "push": {
+    "fcm": {
+      "serverKey": "${FCM_SERVER_KEY}"
+    },
+    "apns": {
+      "keyId": "${APNS_KEY_ID}",
+      "teamId": "${APNS_TEAM_ID}"
+    }
+  },
+  "storage": {
+    "uploads": {
+      "path": "./uploads",
+      "maxSize": 10485760,
+      "allowedTypes": ["image/jpeg", "image/png", "image/jpg", "application/pdf"]
+    }
+  },
+  "cache": {
+    "ttl": 3600,
+    "checkPeriod": 600
+  },
+  "monitoring": {
+    "enabled": true,
+    "interval": 300000,
+    "alerts": {
+      "email": true,
+      "sms": false,
+      "push": true
+    }
+  }
+}
